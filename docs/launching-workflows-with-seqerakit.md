@@ -91,7 +91,7 @@ print(result["workflowUrl"])
 
 On success, `result` looks like this:
 
-```python
+```json
 {
     "workflowId": "5UrutbeFgspgt4",
     "workflowUrl": "https://tower-dev.sagebionetworks.org/orgs/Sage-Bionetworks/workspaces/example-dev-project/watch/5UrutbeFgspgt4",
