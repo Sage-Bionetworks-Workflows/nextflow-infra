@@ -12,25 +12,15 @@ provisioned by this repository (see [configure-tower-projects.py](configure-towe
 
 `seqerakit` shells out to the `tw` CLI, so both must be installed and on your `PATH`:
 
-```bash
-# 1. Install the Seqera Platform CLI (v0.11.0+). It is a single binary published on the
-#    tower-cli releases page: https://github.com/seqeralabs/tower-cli/releases
-#    Pick the asset for your machine: tw-osx-arm64 (Apple silicon), tw-osx-x86_64
-#    (Intel Mac), or tw-linux-x86_64. Each release also has a checksums_sha256.txt.
-TW_VERSION=v0.42.0
-TW_ASSET=tw-osx-arm64
-mkdir -p ~/.local/bin
-curl -fL -o ~/.local/bin/tw \
-    "https://github.com/seqeralabs/tower-cli/releases/download/${TW_VERSION}/${TW_ASSET}"
-chmod +x ~/.local/bin/tw
-export PATH="$HOME/.local/bin:$PATH"   # add this line to ~/.zshrc or ~/.bashrc to keep it
-tw --version
+1. Install the Seqera Platform CLI (v0.11.0+) by following the
+   [installation docs](https://docs.seqera.io/platform-cli/installation).
+2. Install `seqerakit` (Python 3.10+):
 
-# 2. Install seqerakit (Python 3.10+)
-pip install seqerakit
-# or, to keep it isolated from your project environment:
-uv tool install seqerakit
-```
+   ```bash
+   pip install seqerakit
+   # or, to keep it isolated from your project environment:
+   uv tool install seqerakit
+   ```
 
 Authenticate with a personal access token created under **Your tokens** in the Tower UI,
 and point the CLI at Sage's Tower instance:
@@ -96,7 +86,7 @@ On success, `result` looks like this:
     "workflowId": "5UrutbeFgspgt4",
     "workflowUrl": "https://tower-dev.sagebionetworks.org/orgs/Sage-Bionetworks/workspaces/example-dev-project/watch/5UrutbeFgspgt4",
     "workspaceId": 126047213146763,
-    "workspaceRef": "[Sage-Bionetworks / example-dev-project]",
+    "workspaceRef": "[Sage-Bionetworks / example-dev-project]"
 }
 ```
 
